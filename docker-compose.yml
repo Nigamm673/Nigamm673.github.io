@@ -1,0 +1,12 @@
+# ==================================================================
+# docker-compose.yml: a short way to build AND run the container
+# with one command:  docker compose up --build -d
+# ==================================================================
+services:
+  portfolio:
+    build: .                        # build the image from the Dockerfile in this folder
+    image: nigam-portfolio:latest   # name given to the built image
+    container_name: nigam-portfolio # name given to the running container
+    ports:
+      - "8080:80"                   # your computer's port 8080 → container's port 80
+    restart: unless-stopped         # restart automatically if it crashes or after a reboot

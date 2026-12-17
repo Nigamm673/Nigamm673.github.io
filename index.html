@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nigam Siddiqui | Computer Science Student &amp; AI/ML Enthusiast</title>
+    <meta name="description" content="Explore Nigam Siddiqui's portfolio, featuring Machine Learning projects, Deep Learning exploration, Python development, and his Computer Science journey at MAJU." />
+    <meta name="author" content="Nigam Siddiqui" />
+    <meta name="theme-color" content="#F7F5EF" />
+    <link rel="canonical" href="https://nigamm673.github.io/" />
+
+    <!-- Favicons (%BASE_URL% is replaced by Vite with the correct base path) -->
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%BASE_URL%favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+
+    <!-- Open Graph: how the link looks when shared on LinkedIn, WhatsApp, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nigam Siddiqui" />
+    <meta property="og:title" content="Nigam Siddiqui | Computer Science Student & AI/ML Enthusiast" />
+    <meta property="og:description" content="Explore Nigam Siddiqui's portfolio, featuring Machine Learning projects, Deep Learning exploration, Python development, and his Computer Science journey at MAJU." />
+    <meta property="og:url" content="https://nigamm673.github.io/" />
+    <meta property="og:image" content="https://nigamm673.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nigam Siddiqui, Computer Science student and aspiring AI/ML engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nigam Siddiqui | Computer Science Student & AI/ML Enthusiast" />
+    <meta name="twitter:description" content="Machine Learning projects, Deep Learning exploration and a Computer Science journey at MAJU." />
+    <meta name="twitter:image" content="https://nigamm673.github.io/og-image.png" />
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nigam Siddiqui",
+        "url": "https://nigamm673.github.io/",
+        "jobTitle": "Computer Science Student",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Mohammad Ali Jinnah University" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" },
+        "sameAs": ["https://www.linkedin.com/in/nigam-siddiqui-11303932a/", "https://github.com/Nigamm673"]
+      }
+    </script>
+
+    <!-- Apply the saved theme before the page paints (prevents a light/dark flash) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ns-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1A1C19');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif">Nigam Siddiqui: Computer Science student and aspiring AI/ML engineer. This site needs JavaScript. Contact: nigamsiddiqui376@gmail.com</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

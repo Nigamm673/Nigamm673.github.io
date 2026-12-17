@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* Dark mode is switched by adding the "dark" class to <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   DESIGN TOKENS
+   All colours live here as CSS variables. Components only use the
+   semantic names (bg, surface, ink, sage, clay...), so the light and
+   dark themes can be swapped by changing these values alone.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #F7F5EF;          /* warm cream: the "paper" */
+  --surface: #EAE5D9;     /* beige panels */
+  --surface-2: #F0ECE2;   /* softer panel */
+  --ink: #252824;         /* charcoal text */
+  --ink-muted: #565A53;   /* secondary text (AA contrast on cream) */
+  --ink-faint: #62665D;   /* captions and labels (AA contrast) */
+  --line: #D8D2C3;        /* rules and borders */
+  --sage: #9BAF9A;        /* brand sage: decorative */
+  --sage-ink: #4F6A52;    /* sage dark enough for text */
+  --sage-wash: #DFE6DA;   /* sage tint for backgrounds */
+  --clay: #C98268;        /* terracotta: decorative and buttons */
+  --clay-ink: #904D38;    /* terracotta dark enough for text */
+  --clay-wash: #F1DFD5;
+  --on-clay: #FFFFFF;
+  --panel: #252824;       /* charcoal blocks (contact, footer...) */
+  --on-panel: #F7F5EF;
+  --shadow: 37 40 36;     /* rgb triplet for shadows */
+  --canvas-node: 37 40 36;
+  --canvas-accent: 201 130 104;
+  --wash-a: 155 175 154;  /* sage glow */
+  --wash-a-strength: .30;
+  --wash-b: 201 130 104;  /* terracotta glow */
+  --wash-b-strength: .16;
+  --grain-opacity: .55;
+  --grid-line: 37 40 36;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #1A1C19;
+  --surface: #232622;
+  --surface-2: #2A2D28;
+  --ink: #ECE9E1;
+  --ink-muted: #B3B6AD;
+  --ink-faint: #979B92;
+  --line: #3A3E37;
+  --sage: #9BAF9A;
+  --sage-ink: #AFC2AE;
+  --sage-wash: #2B342B;
+  --clay: #D4917A;
+  --clay-ink: #E3A58F;
+  --clay-wash: #3A2C26;
+  --on-clay: #1A1C19;
+  --panel: #121411;
+  --on-panel: #ECE9E1;
+  --shadow: 0 0 0;
+  --canvas-node: 236 233 225;
+  --canvas-accent: 155 175 154;
+  --wash-a: 155 175 154;
+  --wash-a-strength: .10;
+  --wash-b: 201 130 104;
+  --wash-b-strength: .07;
+  --grain-opacity: .35;
+  --grid-line: 236 233 225;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-sage: var(--sage);
+  --color-sage-ink: var(--sage-ink);
+  --color-sage-wash: var(--sage-wash);
+  --color-clay: var(--clay);
+  --color-clay-ink: var(--clay-ink);
+  --color-clay-wash: var(--clay-wash);
+  --color-on-clay: var(--on-clay);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* Base styles go in the "base" layer so Tailwind utility classes can override them. */
+@layer base {
+/* ------------------------------------------------------------------
+   BASE
+   ------------------------------------------------------------------ */
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+/* Fixed navigation bar: keep section titles visible after jumping to them */
+section[id], [data-anchor] { scroll-margin-top: 5.5rem; }
+
+::selection { background: var(--clay-wash); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+}
+
+/* ------------------------------------------------------------------
+   PAGE ATMOSPHERE
+   A fixed layer behind everything: two very soft colour washes plus a
+   light paper grain, so the cream background feels like paper instead
+   of flat white. Sections with their own background sit on top of it.
+   ------------------------------------------------------------------ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 620px at 92% -8%, rgb(var(--wash-a) / var(--wash-a-strength)), transparent 65%),
+    radial-gradient(760px 560px at -8% 62%, rgb(var(--wash-b) / var(--wash-b-strength)), transparent 65%),
+    radial-gradient(700px 500px at 70% 115%, rgb(var(--wash-a) / calc(var(--wash-a-strength) * .7)), transparent 65%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .15 0 0 0 0 .13 0 0 0 0 .1 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Faint graph-paper lines that fade out (used in the hero) */
+.graph-paper {
+  background-image:
+    linear-gradient(rgb(var(--grid-line) / .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid-line) / .05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 25%, transparent 75%);
+}
+
+/* Alternating section band: a clearer beige with a soft inner edge */
+.band {
+  background-color: rgb(234 229 217 / .55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5);
+}
+.dark .band { background-color: rgb(35 38 34 / .7); box-shadow: none; }
+
+/* Faint paper grain: a tiny inline SVG, so no extra request */
+.paper-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Notebook-style dotted rule */
+.rule-dots {
+  background-image: radial-gradient(circle, var(--line) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+.shadow-soft {
+  box-shadow:
+    0 1px 0 rgb(var(--shadow) / .04),
+    0 12px 32px -18px rgb(var(--shadow) / .28);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .3s ease;
+}
+.link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--ink); color: var(--bg);
+  padding: .6rem 1rem; border-radius: .5rem;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Hide scrollbars on horizontally scrolling tab rows (still scrollable) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
